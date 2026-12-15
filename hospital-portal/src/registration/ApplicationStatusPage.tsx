@@ -333,7 +333,7 @@ export default function ApplicationStatusPage() {
                   </div>
                   {devCode && (
                     <div className="sl-alert-warn" style={{ marginBottom: 12 }}>
-                      Development code: <code>{devCode}</code>
+                      Verification code: <code>{devCode}</code>
                     </div>
                   )}
                   <form className="sl-inline-row" onSubmit={e => void handleConfirmOtp(e)}>

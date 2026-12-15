@@ -18,6 +18,7 @@ import {
   type RecordCategory,
 } from "../services/medical-records.service";
 import "./medical-records.css";
+import "./medical-records-ui.css";
 
 const categories: RecordCategory[] = ["Prescription", "Lab Report", "Medical Report", "Discharge Summary", "Other"];
 const errorText = (error: unknown) => {
@@ -210,7 +211,7 @@ export default function MedicalRecords({ canUpload, canDownload }: { canUpload: 
       </div>
       {loading ? <div className="records-state"><span className="spinner"/> Loading authorized records…</div> : records.length === 0 ? <div className="records-state empty"><Search size={24}/><strong>No authorized records found</strong><span>Patient-shared records appear after patient approval. Hospital uploads require a verified patient link.</span></div> :
         <div className="records-table-wrap"><table className="records-table"><thead><tr><th>Record / Patient</th><th>Category</th><th>Source</th><th>Consent</th><th>Record date</th><th/></tr></thead><tbody>{records.map(record => <tr key={record.record_id}>
-          <td><button className="record-link" onClick={() => void openDetails(record)}><strong>{record.record_title}</strong><small>{record.patient_name} · Record no. SLR-{record.record_number} · {record.file_name || "No file"}</small></button></td>
+          <td><button className="record-link" onClick={() => void openDetails(record)}><strong>{record.record_title}</strong><small>{record.patient_name} · {record.file_name || "No file"}</small><span className="record-number-pill">Record ID <strong>SLR-{record.record_number}</strong></span></button></td>
           <td>{record.record_category}</td>
           <td><span className={`record-source ${record.access_source}`}><span/>{record.access_source === "hospital_contributed" ? "Hospital-contributed" : "Patient-shared"}</span><small className="record-source-facility">{record.source_facility_name || record.source_type}</small></td>
           <td><span className={`record-consent ${record.consent_status === "Active" ? "active" : "neutral"}`}>{record.consent_status}</span>{record.consent_expires_at && <small className="record-expires">Until {fmtDate(record.consent_expires_at)}</small>}</td>

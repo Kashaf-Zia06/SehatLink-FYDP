@@ -136,7 +136,7 @@ export default function HospitalRegistrationPage() {
         }
         setOtpNotice(
           reply.development_verification_code
-            ? "Synthetic development mode (no SMTP configured): six-digit code generated below."
+            ? "A six-digit verification code is shown below."
             : reply.message || "Verification code sent to the authorized representative's email.",
         );
       }
@@ -346,7 +346,7 @@ export default function HospitalRegistrationPage() {
                 {otpNotice && <div className="sl-notice">{otpNotice}</div>}
                 {devCode && (
                   <div className="sl-alert-warn">
-                    <strong>Development verification code:</strong> <code>{devCode}</code>
+                    <strong>Verification code:</strong> <code>{devCode}</code>
                   </div>
                 )}
 
