@@ -1,1 +1,25 @@
-export default function TermsPrivacy(){return <section className="about-content terms-content"><div className="eyebrow">PATIENT ACCOUNTS · PROTOTYPE</div><h1>Terms and privacy information</h1><p className="muted">Version 2026-12 · SehatLink FYDP development service</p><article><h2>What SehatLink is</h2><p>SehatLink is a student healthcare coordination prototype. Public directory information may be incomplete or out of date. It is not an emergency service, a substitute for professional medical advice, or a confirmed appointment service.</p></article><article><h2>Account information</h2><p>When you create an account, SehatLink stores your name, email address, mobile number, password hash and profile details in the project database. Passwords are stored as hashes. Verification is simulated in development until email and SMS delivery providers are configured.</p></article><article><h2>Medical Vault and documents</h2><p>The Medical Vault is optional. If activated, your CNIC is encrypted for this prototype and a keyed digest is used for matching. Vault PINs are stored as hashes. CNIC entry does not verify your identity with NADRA. Only use synthetic identity information and synthetic medical documents in this development environment.</p><p>Hospitals receive record access only after a patient grants a request or consent. A hospital may retain a copy it has already downloaded even after permission is revoked.</p></article><article><h2>Data use and limits</h2><p>Account and consent data is used to demonstrate the shared website and backend workflows. Mobile and hospital portal integrations, push notifications, identity-provider verification, malware scanning, data export and account deletion workflows are not yet connected. Do not enter real patient information or upload real medical documents.</p></article><article><h2>Your choices</h2><p>You can choose not to create an account and continue using public discovery. You may leave the Medical Vault inactive, decline access requests and revoke active permissions from your account.</p></article><article><h2>Questions</h2><p>This prototype does not currently provide a production support or privacy-request channel. Please contact the SehatLink project team through its approved project channel for questions about a development account.</p></article></section>}
+export default function TermsPrivacy() {
+  return (
+    <section className="about-content terms-content">
+      <div className="eyebrow">PATIENT ACCOUNTS</div>
+      <h1>Terms and privacy information</h1>
+      <article>
+        <h2>Using SehatLink</h2>
+        <p>SehatLink helps people explore healthcare facilities and manage patient account workflows. Directory information may be incomplete or out of date. It is not an emergency service, a substitute for professional medical advice, or a confirmed appointment service.</p>
+      </article>
+      <article>
+        <h2>Account information</h2>
+        <p>Your account stores your name, email address, mobile number and profile details. Passwords and Vault PINs are stored as hashes.</p>
+      </article>
+      <article>
+        <h2>Medical Vault and documents</h2>
+        <p>The Medical Vault is optional. Your CNIC is encrypted and a keyed digest is used for matching. CNIC entry does not verify your identity with NADRA.</p>
+        <p>Hospitals receive record access only after you approve a request. A hospital may retain a copy it already downloaded after access is revoked.</p>
+      </article>
+      <article>
+        <h2>Your choices</h2>
+        <p>You can use public discovery without creating an account, decline hospital access requests, and revoke active permissions from your account.</p>
+      </article>
+    </section>
+  );
+}
