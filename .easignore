@@ -1,0 +1,8 @@
+node_modules
+.expo
+*.apk
+*.aab
+*.ipa
+Expo-Go-57.0.9.apk
+database
+.git

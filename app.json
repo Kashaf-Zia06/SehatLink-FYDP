@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "SehatLink",
+    "slug": "sehatlink",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "sehatlink",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sehatlink.app"
+    },
+    "android": {
+      "package": "com.sehatlink.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECORD_AUDIO"
+      ],
+      "usesCleartextTraffic": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow SehatLink to use your microphone for voice search.",
+          "speechRecognitionPermission": "Allow SehatLink to use speech recognition for voice search."
+        }
+      ],
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "2869ff4c-b9b7-4f0e-baa4-b3a69b1b5859"
+      }
+    },
+    "owner": "atedfs"
+  }
+}
