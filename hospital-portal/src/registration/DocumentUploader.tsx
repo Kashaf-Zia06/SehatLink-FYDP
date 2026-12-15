@@ -147,8 +147,8 @@ export function ApplicationDocumentsSection({
           <div className="sl-eyebrow">SECTION E · PRIVATE SUPPORTING DOCUMENTS</div>
           <h2>Regulatory &amp; authorization documents</h2>
           <p>
-            Files are validated by signature and stored in private Azure Blob Storage. Documents are never sent as email
-            attachments or exposed via public URLs.
+            Uploaded files are encrypted and stored privately for manual review. Documents are never sent as email
+            attachments or exposed publicly.
           </p>
         </div>
       </div>

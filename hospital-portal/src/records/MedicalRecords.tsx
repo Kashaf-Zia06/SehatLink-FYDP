@@ -235,7 +235,7 @@ export default function MedicalRecords({ canUpload, canDownload }: { canUpload: 
       <section className="card records-panel"><div className="records-toolbar"><div><h2>Request record access</h2><p>The patient controls which records are shared and can revoke access at any time.</p></div></div>
         <form className="records-form" onSubmit={handleRequest}>
           <label>Patient SehatLink Share ID<input required value={shareId} onChange={e => setShareId(e.target.value)} placeholder="SL-xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx" autoCapitalize="characters" autoComplete="off"/></label>
-          <p className="muted">The Share ID identifies the account only. The patient must approve specific records before this hospital can view them; no hospital link is created.</p>
+          <p className="muted">The patient must approve specific records in their Medical Vault before your hospital can view them.</p>
           <label>Purpose<input required minLength={3} maxLength={500} value={purpose} onChange={e => setPurpose(e.target.value)} placeholder="Reason for requesting access"/></label>
           <fieldset><legend>Requested record categories</legend><div className="records-scope-grid">{categories.map(item => <label key={item}><input type="checkbox" checked={scope.includes(item)} onChange={() => toggleScope(item)}/>{item}</label>)}</div></fieldset>
           <label>Requested duration<select value={duration} onChange={e => setDuration(Number(e.target.value))}><option value={7}>7 days</option><option value={30}>30 days</option><option value={60}>60 days</option><option value={90}>90 days</option></select></label>
@@ -249,7 +249,7 @@ export default function MedicalRecords({ canUpload, canDownload }: { canUpload: 
 
     {uploadOpen && <div className="modal-backdrop" onClick={() => !busy && setUploadOpen(false)}><form className="modal records-upload-modal" onSubmit={handleUpload} onClick={e => e.stopPropagation()}>
       <div className="modal-heading"><div><span className="eyebrow">HOSPITAL-CONTRIBUTED</span><h2>Upload medical record</h2></div><button type="button" className="icon-button" onClick={() => setUploadOpen(false)} aria-label="Close"><X size={20}/></button></div>
-      <p>Upload is attached to a verified patient link. It does not provide access to other patient records.</p>
+      <p>Attach this record to a verified patient at your hospital.</p>
       <label className="field">Verified patient<select required value={uploadPatient} onChange={e => setUploadPatient(e.target.value)}><option value="">Select patient</option>{patients.filter(p => p.verification_status === "Verified").map(p => <option key={p.link_id} value={p.patient_id}>{p.patient_name} · {p.local_mrn}</option>)}</select></label>
       <label className="field">Record title<input required minLength={2} maxLength={250} value={title} onChange={e => setTitle(e.target.value)}/></label>
       <label className="field">Record category<select value={category} onChange={e => setCategory(e.target.value as RecordCategory)}>{categories.map(value => <option key={value}>{value}</option>)}</select></label>

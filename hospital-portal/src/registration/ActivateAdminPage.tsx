@@ -107,8 +107,7 @@ export default function ActivateAdminPage() {
             <div>
               <strong>Account activated for {activatedFacility}</strong>
               <div style={{ marginTop: 4 }}>
-                Your initial <code>HOSPITAL_ADMIN</code> account has been created and this single-use invitation has
-                been permanently invalidated.
+                Your hospital administrator account is now active, and this single-use invitation has been completed.
               </div>
             </div>
           </div>
@@ -188,7 +187,7 @@ export default function ActivateAdminPage() {
                 </div>
                 <div className="sl-kv">
                   <small>Assigned role</small>
-                  <span>HOSPITAL_ADMIN</span>
+                  <span>Hospital Administrator</span>
                 </div>
               </div>
 

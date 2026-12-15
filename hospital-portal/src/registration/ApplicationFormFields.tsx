@@ -321,7 +321,7 @@ export function ApplicationFormSections({
               onChange={e => onChange("latitude", e.target.value)}
               placeholder="e.g. 24.8934"
             />
-            <small>Optional WGS84 coordinate. Hospital logo can be attached in the document step.</small>
+            <small>Optional map coordinate. You can upload your hospital logo in the next step.</small>
             {err("latitude")}
           </label>
           <label className="sl-field">
@@ -536,8 +536,8 @@ export function ApplicationFormSections({
             <div className="sl-eyebrow">SECTION D · INITIAL ADMINISTRATOR</div>
             <h2>Authorized representative</h2>
             <p>
-              This nominated representative must supply proof of facility authorization and will receive the single-use
-              HOSPITAL_ADMIN activation invitation once the application is approved.
+              This nominated representative must supply proof of facility authorization and will receive an administrator
+              activation invitation once the application is approved.
             </p>
           </div>
         </div>

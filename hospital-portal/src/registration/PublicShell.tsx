@@ -54,7 +54,7 @@ export function PublicOnboardingShell({
       <footer className="sl-footer">
         <span>
           <ShieldCheck size={14} style={{ verticalAlign: "-2px", marginRight: 6 }} />
-          Regulatory certificates are stored in private Azure Blob Storage and reviewed manually by SehatLink.
+          Regulatory certificates are stored securely and reviewed manually by the SehatLink verification team.
         </span>
         <span>
           References:{" "}

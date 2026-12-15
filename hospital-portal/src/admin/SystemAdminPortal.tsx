@@ -62,7 +62,7 @@ export default function SystemAdminPortal({
   return (
     <div className="sl-theme">
       <div className="sl-topline">
-        <span>SehatLink Internal Regulatory &amp; Onboarding Console · Restricted to SYSTEM_ADMIN</span>
+        <span>SehatLink Internal Verification Console</span>
         <span>Signed in as {session.user.full_name} ({session.user.email})</span>
       </div>
       <header className="sl-header">
@@ -77,7 +77,7 @@ export default function SystemAdminPortal({
         </Link>
         <div className="sl-inline-row">
           <span className="sl-badge teal">
-            <ShieldCheck size={13} /> SYSTEM_ADMIN
+            <ShieldCheck size={13} /> Verification Team
           </span>
           <button type="button" className="sl-btn outline sm" onClick={onLogout}>
             <LogOut size={14} /> Sign out
@@ -640,7 +640,7 @@ function ApplicationReviewDetailView() {
       );
       if (res.development_applicant_status_url) {
         setDevLink({
-          label: "Development applicant update URL (no SMTP configured)",
+          label: "Applicant status link (email delivery not configured)",
           url: res.development_applicant_status_url,
         });
       }
@@ -683,7 +683,7 @@ function ApplicationReviewDetailView() {
       );
       if (res.development_invitation_url) {
         setDevLink({
-          label: "Development administrator activation URL (no SMTP configured)",
+          label: "Administrator activation link (email delivery not configured)",
           url: res.development_invitation_url,
         });
       }
@@ -802,7 +802,7 @@ function ApplicationReviewDetailView() {
             <section className="sl-card">
               <div className="sl-card-head">
                 <div>
-                  <span className="sl-zone-tag">SUBMITTED BY APPLICANT · UNVERIFIED UNTIL CHECKED</span>
+                  <span className="sl-zone-tag">SUBMITTED DETAILS · PENDING VERIFICATION</span>
                   <h2 style={{ marginTop: 8 }}>Facility, regulatory &amp; representative claims</h2>
                 </div>
               </div>
@@ -925,8 +925,8 @@ function ApplicationReviewDetailView() {
                 <div className="sl-alert-warn" style={{ marginTop: 12 }}>
                   <ShieldAlert size={16} />
                   <span>
-                    An account already exists in <code>app_user</code> with email {app.rep_email}. Request a dedicated
-                    official administrator email before approving.
+                    An account already exists for {app.rep_email}. Request a different official administrator email
+                    before approving.
                   </span>
                 </div>
               )}
@@ -935,9 +935,9 @@ function ApplicationReviewDetailView() {
             <section className="sl-card">
               <div className="sl-card-head">
                 <div>
-                  <span className="sl-zone-tag">DOCUMENTS SUPPLIED · PRIVATE AZURE BLOB STORAGE</span>
+                  <span className="sl-zone-tag">SUBMITTED DOCUMENTS</span>
                   <h2 style={{ marginTop: 8 }}>Uploaded certificates &amp; proof ({activeDocs.length})</h2>
-                  <p>Every preview or download is authenticated, streamed via the backend and recorded in audit_log.</p>
+                  <p>Document previews and downloads are logged for security and compliance.</p>
                 </div>
               </div>
 
@@ -1083,10 +1083,7 @@ function ApplicationReviewDetailView() {
                 <div>
                   <span className="sl-zone-tag verified-zone">INDEPENDENT REGULATORY CHECKS</span>
                   <h2 style={{ marginTop: 8 }}>SHCC &amp; PMDC verification findings</h2>
-                  <p>
-                    Recorded separately from overall application status so partial progress (e.g. SHCC verified while
-                    PMDC is pending) is tracked accurately.
-                  </p>
+                  <p>Record independent SHCC and PMDC verification results below.</p>
                 </div>
               </div>
 
@@ -1136,8 +1133,7 @@ function ApplicationReviewDetailView() {
                     <div className="sl-eyebrow">APPROVAL &amp; FACILITY RESOLUTION</div>
                     <h2>Approve application</h2>
                     <p>
-                      Prevent duplicate directory records by choosing whether activation links to an existing
-                      healthcare_facility row or creates a new one.
+                      Choose whether to link this application to an existing directory facility or create a new listing.
                     </p>
                   </div>
                 </div>
@@ -1152,7 +1148,7 @@ function ApplicationReviewDetailView() {
                         onChange={() => setResolutionMode("create")}
                       />
                       <span>
-                        <strong>Create a new healthcare_facility record on activation</strong>
+                        <strong>Create a new facility listing on activation</strong>
                         <small>Use when this hospital is not yet listed in the SehatLink directory.</small>
                       </span>
                     </label>
@@ -1199,7 +1195,7 @@ function ApplicationReviewDetailView() {
                       {candidatePool.length === 0 ? (
                         <small style={{ color: "#748b87" }}>
                           No matching directory facilities found automatically. Search above or choose "Create a new
-                          healthcare_facility record".
+                          facility listing on activation".
                         </small>
                       ) : (
                         candidatePool.map(f => (
@@ -1220,7 +1216,7 @@ function ApplicationReviewDetailView() {
                               </strong>
                               <div style={{ color: "#6a837f" }}>
                                 {f.facility_type} · {f.area || f.city || "Karachi"}
-                                {f.has_admin ? " · Already has HOSPITAL_ADMIN" : ""}
+                                {f.has_admin ? " · Already has administrator" : ""}
                               </div>
                             </div>
                           </label>
@@ -1304,7 +1300,7 @@ function ApplicationReviewDetailView() {
                               ? "Revoked / superseded"
                               : new Date(inv.expires_at) < new Date()
                                 ? "Expired"
-                                : "Active (single-use hash stored)"}
+                                : "Active (pending activation)"}
                         </div>
                       </div>
                     ))}

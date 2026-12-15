@@ -238,7 +238,7 @@ function Login({ onLogin }: { onLogin: (session: PortalSession) => void }) {
               </div>
             </label>
             <div className="login-options">
-              <span className="muted">Protected cookie session with automatic refresh.</span>
+              <span className="muted">Secure session for authorized hospital personnel.</span>
             </div>
             {error && (
               <div className="form-error" role="alert">
